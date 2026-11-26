@@ -867,77 +867,168 @@ button {
 /* MOBILE */
 
 @media (max-width: 600px) {
+  html, body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .screen {
+    width: 100%;
+    min-height: 100svh;
+  }
+
+  .intro-screen {
+    padding: 28px 16px;
+  }
+
+  .intro-content {
+    width: 100%;
+    max-width: 420px;
+  }
+
   .birthday-number {
-    width: 125px;
-    height: 125px;
+    width: 112px;
+    height: 112px;
+    margin-bottom: 18px;
   }
 
-  .birthday-number span {
-    font-size: 35px;
-  }
-
-  .nineteen-message {
-    font-size: 14px;
-  }
-
-  .top-bar {
-    padding: 20px 15px;
-    gap: 10px;
-  }
-
-  .brand {
-    font-size: 7px;
-  }
-
-  .music-button {
-    font-size: 7px;
-    padding: 9px;
-  }
-
-  .world-content {
-    padding-top: 50px;
-  }
-
-  .scene {
-    gap: 35px 18px;
-    margin-top: 55px;
-  }
-
-  .scene-object {
-    min-width: 125px;
-  }
-
-  .object-label {
-    font-size: 6px;
-  }
-
-  .moon {
-    width: 55px;
-    height: 55px;
-  }
-
-  .back-button {
-    top: 15px;
-    left: 15px;
-    font-size: 6px;
-  }
-
-  .sub-screen {
-    padding-top: 85px;
-  }
-
-  .letter-copy p {
-    font-size: 14px;
-  }
-
-  .letter-paper {
-    padding: 25px 20px;
-  }
+  .birthday-number span { font-size: 31px; }
+  .birthday-number small { font-size: 6px; margin-top: 9px; }
+  .nineteen-message { font-size: 13px; line-height: 1.7; }
+  .eyebrow { font-size: 7px; line-height: 2; }
 
   .intro-content h1,
   .world-content h1,
   .cake-page h1,
   .secret-content h1 {
-    font-size: 19px;
+    font-size: clamp(15px, 4.5vw, 21px);
+    line-height: 1.9;
+    overflow-wrap: anywhere;
   }
+
+  .intro-subtitle,
+  .world-subtitle,
+  .page-description { font-size: 13px; }
+
+  .pixel-button {
+    max-width: 100%;
+    padding: 13px 14px;
+    font-size: 8px;
+  }
+
+  .tiny-note { font-size: 6px; }
+
+  .top-bar {
+    padding: 16px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .brand { font-size: 6px; letter-spacing: 0; }
+  .music-button { font-size: 6px; padding: 9px 8px; }
+
+  .world-content { padding: 28px 12px 16px; }
+  .world-content h1 { margin: 12px 0 4px; }
+
+  .scene {
+    width: min(100%, 360px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    align-items: end;
+    gap: 30px 8px;
+    margin: 38px auto 24px;
+  }
+
+  .scene-object {
+    width: 100%;
+    min-width: 0;
+    padding: 0 2px;
+  }
+
+  .object-label {
+    font-size: 5px;
+    letter-spacing: 0;
+    margin-bottom: 13px;
+    white-space: normal;
+    line-height: 1.8;
+    min-height: 18px;
+  }
+
+  .tv { transform: scale(.82); transform-origin: top center; margin-bottom: -15px; }
+  .cake { transform: scale(.82); transform-origin: top center; margin-bottom: -15px; }
+  .envelope { transform: scale(.85); transform-origin: top center; margin-bottom: -10px; }
+  .secret-planet { transform: scale(.85); }
+
+  .hint { font-size: 5px; line-height: 2; padding: 0 8px; }
+  .world-footer { font-size: 6px; padding: 16px 8px; }
+  .moon { width: 42px; height: 42px; }
+
+  .sub-screen {
+    min-height: 100svh;
+    padding: 76px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .back-button {
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    max-width: calc(100% - 24px);
+    font-size: 6px;
+    padding: 9px 10px;
+  }
+
+  .tv-message-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 15px;
+    box-shadow: 6px 6px 0 #11172d, 0 0 35px #a4a4dd22;
+  }
+
+  .tv-message-card .eyebrow { font-size: 6px; }
+  .tv-message-card .signal { font-size: 42px; margin: 16px 0; }
+  .tv-message-card h1 { font-size: clamp(17px, 5vw, 25px); }
+  .tv-message-card h2 { font-size: 12px; letter-spacing: 2px; }
+
+  .cake-page, .secret-content, .letter-wrap {
+    width: 100%;
+    max-width: 440px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .big-cake { transform: scale(.82); transform-origin: top center; margin-top: 24px; margin-bottom: -15px; }
+  .wish-message { font-size: 14px; }
+
+  .letter-paper {
+    margin-top: 14px;
+    padding: 22px 17px;
+    box-shadow: 5px 5px 0 #6d628b, 0 0 35px #f0b8d322;
+  }
+
+  .letter-paper h1 { font-size: 21px; }
+  .letter-copy p { font-size: 13px; line-height: 1.85; }
+  .signature { font-size: 15px; }
+  .sender { font-size: 10px; }
+
+  .secret-big-planet {
+    width: 112px;
+    height: 112px;
+    font-size: 42px;
+    margin-bottom: 24px;
+  }
+
+  .secret-message { font-size: 14px; line-height: 1.9; }
+}
+
+@media (max-width: 360px) {
+  .brand { font-size: 5px; }
+  .music-button { font-size: 5px; padding: 8px 6px; }
+  .scene { gap: 24px 4px; }
+  .object-label { font-size: 4.5px; }
+  .letter-paper { padding: 18px 14px; }
 }
